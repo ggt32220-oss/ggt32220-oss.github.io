@@ -3,47 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مِيثاق — كيان عربي مستقل لبناء مشاريع المستقبل</title>
+<title>أوّل — منصة المشاريع العربية</title>
 <meta name="google-site-verification" content="_8hIJSbjfQSnzBPPdDgY49UAGN6rcYoQwsFXGeX57nY" />
-<meta name="description" content="مِيثاق كيان عربي مستقل طويل الأمد يجمع أصحاب الأفكار والخبرات والمهارات والداعمين عبر العالم العربي لبناء مشاريع مفيدة للمستقبل.">
-<meta name="theme-color" content="#0a1628">
+<meta name="description" content="أوّل منصة عربية للمشاريع: اعرض فكرتك، شارك بمهارتك، وادعم المشاريع العربية.">
 <link rel="canonical" href="https://ggt32220-oss.github.io/">
-<meta property="og:title" content="مِيثاق — كيان عربي مستقل لبناء مشاريع المستقبل">
-<meta property="og:description" content="مِيثاق يجمع أصحاب الأفكار والخبرات والمهارات والداعمين عبر العالم العربي لتحويل الأفكار النافعة إلى مشاريع حقيقية طويلة الأمد.">
+<meta property="og:title" content="أوّل — منصة المشاريع العربية">
+<meta property="og:description" content="اعرض فكرتك، شارك بمهارتك، وادعم المشاريع العربية.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://ggt32220-oss.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy-950:#07101e;
-  --navy-900:#0a1628;
-  --navy-800:#10223d;
-  --navy-700:#173054;
-  --ivory-100:#f8f6f1;
-  --ivory-200:#f0ece3;
-  --ivory-300:#e5dfd2;
-  --charcoal-900:#171c22;
-  --charcoal-700:#2f3742;
-  --charcoal-500:#525d6b;
-  --bronze-600:#8c6832;
-  --bronze-500:#a67c3d;
-  --bronze-400:#c29856;
-  --bronze-tint:rgba(166,124,61,.13);
-  --border-light:#dcd4c6;
-  --border-dark:rgba(248,246,241,.14);
-  --container:1140px;
-  --radius-sm:6px;
-  --radius-md:12px;
+  --black:#000000;
+  --obsidian:#0b0c0e;
+  --surface-dark:#121417;
+  --surface-light:#ffffff;
+  --surface-mist:#f4f5f6;
+  --ink-light:#ffffff;
+  --ink-dark:#111315;
+  --muted-light:#a1a6ad;
+  --muted-dark:#5c626a;
+  --line-dark:rgba(255,255,255,.16);
+  --line-light:#e2e5e9;
+  --accent:#ffffff;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{
   direction:rtl;
   scroll-behavior:smooth;
-  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -51,790 +42,337 @@ html{
 }
 body{
   margin:0;
-  background:var(--ivory-100);
-  color:var(--charcoal-900);
+  background:var(--surface-light);
+  color:var(--ink-dark);
   font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
   font-weight:400;
-  line-height:1.8;
+  line-height:1.75;
   padding-bottom:env(safe-area-inset-bottom,0px);
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{
-  outline:2px solid var(--bronze-400);
+a:focus-visible{
+  outline:2px solid var(--accent);
   outline-offset:3px;
 }
-.skip-link{
-  position:fixed;
-  top:-120px;
-  inset-inline-start:20px;
-  z-index:100;
-  padding:10px 18px;
-  background:var(--navy-900);
-  color:var(--ivory-100);
-  border:1px solid var(--bronze-500);
-  border-radius:var(--radius-sm);
-  font-weight:600;
-  font-size:14px;
-}
-.skip-link:focus{top:calc(env(safe-area-inset-top,0px) + 14px)}
-.container{
-  width:100%;
-  max-width:var(--container);
-  margin-inline:auto;
-  padding-inline:clamp(20px,4vw,40px);
+.light-band a:focus-visible{
+  outline-color:var(--ink-dark);
 }
 
-/* Header & Navigation */
-.site-header{
-  position:sticky;
+/* Top Minimal Navigation */
+.top-nav{
+  position:fixed;
   top:0;
-  z-index:50;
-  background:rgba(10,22,40,.96);
-  backdrop-filter:blur(10px);
-  color:var(--ivory-100);
-  border-bottom:1px solid var(--border-dark);
-  padding-top:env(safe-area-inset-top,0px);
+  inset-inline:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 20px) clamp(20px,5vw,56px) 20px;
+  color:var(--ink-light);
+  background:linear-gradient(to bottom,rgba(0,0,0,.78),rgba(0,0,0,0));
+  transition:background-color .35s var(--ease),border-color .35s var(--ease);
 }
-.header-inner{
+.top-nav.scrolled{
+  background:rgba(0,0,0,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-dark);
+}
+.brand{
+  font-weight:700;
+  font-size:21px;
+  letter-spacing:.02em;
+  color:var(--ink-light);
+}
+.nav-group{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  min-height:74px;
-  gap:20px;
+  gap:28px;
 }
-.wordmark{
-  display:inline-flex;
-  align-items:baseline;
-  gap:10px;
-  font-size:25px;
-  font-weight:700;
-  letter-spacing:-.01em;
-  color:var(--ivory-100);
-  padding-block:4px;
-  border-bottom:2px solid var(--bronze-500);
-}
-.nav-toggle{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:8px 14px;
-  font:inherit;
+.nav-group a{
+  position:relative;
+  color:rgba(255,255,255,.88);
   font-size:14px;
-  font-weight:600;
-  color:var(--ivory-100);
-  background:transparent;
-  border:1px solid rgba(248,246,241,.28);
-  border-radius:var(--radius-sm);
-  cursor:pointer;
-  transition:background-color .2s var(--ease),border-color .2s var(--ease);
+  font-weight:500;
+  padding-block:4px;
+  transition:color .25s var(--ease);
 }
-.nav-toggle:hover{
-  background:var(--navy-800);
-  border-color:var(--bronze-400);
+.nav-group a::after{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  bottom:0;
+  height:1px;
+  background:var(--ink-light);
+  transform:scaleX(0);
+  transform-origin:inline-end;
+  transition:transform .3s var(--ease);
 }
-.primary-nav{
-  display:none;
-  width:100%;
-  padding-bottom:18px;
+.nav-group a:hover{color:var(--ink-light)}
+.nav-group a:hover::after{transform:scaleX(1)}
+@media (max-width:600px){
+  .nav-group{gap:16px}
+  .nav-group .hide{display:none}
+  .nav-group a{font-size:13.5px}
 }
-.primary-nav.is-open{display:block}
-.nav-list{
-  list-style:none;
-  margin:0;
-  padding:0;
+
+/* Full-Bleed Cinema Hero */
+.hero{
+  min-height:100svh;
   display:flex;
   flex-direction:column;
-  gap:6px;
-}
-.nav-list a{
-  display:block;
-  padding:8px 12px;
-  font-size:15px;
-  font-weight:500;
-  color:rgba(248,246,241,.86);
-  border-radius:var(--radius-sm);
-  transition:color .2s var(--ease),background-color .2s var(--ease);
-}
-.nav-list a:hover{
-  color:var(--ivory-100);
-  background:var(--navy-800);
-}
-@media (max-width:859px){
-  .header-inner{flex-wrap:wrap;padding-block:12px}
-}
-@media (min-width:860px){
-  .nav-toggle{display:none}
-  .primary-nav{
-    display:block;
-    width:auto;
-    padding-bottom:0;
-  }
-  .nav-list{
-    flex-direction:row;
-    align-items:center;
-    gap:8px;
-  }
-  .nav-list a{padding:8px 14px}
-}
-
-/* Hero Section */
-.hero{
+  justify-content:space-between;
+  align-items:center;
+  text-align:center;
+  padding:clamp(112px,16vh,160px) clamp(20px,5vw,48px) clamp(44px,7vh,72px);
+  color:var(--ink-light);
   position:relative;
-  background:var(--navy-900);
-  color:var(--ivory-100);
-  border-bottom:3px solid var(--bronze-500);
-  padding:clamp(72px,10vw,124px) 0 clamp(68px,9vw,112px);
   overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.38) 48%,rgba(0,0,0,.86) 100%),
+    linear-gradient(125deg,#050608 0%,#14171c 45%,#07080a 100%);
 }
 .hero::before{
   content:"";
   position:absolute;
   inset:0;
-  background-image:
-    linear-gradient(to left,rgba(166,124,61,.06) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(166,124,61,.06) 1px,transparent 1px);
-  background-size:64px 64px;
-  mask-image:radial-gradient(ellipse 80% 75% at 25% 40%,#000 20%,transparent 85%);
+  background:
+    radial-gradient(ellipse 85% 45% at 50% 100%,rgba(255,255,255,.11),transparent 70%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 120px);
   pointer-events:none;
 }
-.hero-grid{
+.hero-inner{
   position:relative;
-  display:grid;
-  grid-template-columns:1fr;
-  gap:40px;
-  align-items:center;
+  z-index:1;
+  margin:auto 0;
+  max-width:920px;
+  animation:cinemaReveal 1s var(--ease) both;
 }
-@media (min-width:960px){
-  .hero-grid{
-    grid-template-columns:1.35fr .95fr;
-    gap:56px;
-  }
+@keyframes cinemaReveal{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
 }
-.hero-kicker{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  margin:0 0 20px;
-  padding:6px 14px;
-  font-size:14px;
+@media (prefers-reduced-motion:reduce){
+  .hero-inner{animation:none}
+}
+h1{
+  margin:0;
+  font-size:clamp(38px,7.6vw,84px);
   font-weight:600;
-  color:var(--ivory-100);
-  background:var(--bronze-tint);
-  border-inline-start:3px solid var(--bronze-400);
-  border-radius:var(--radius-sm);
-}
-.hero h1{
-  margin:0 0 20px;
-  font-size:clamp(34px,5.2vw,56px);
-  font-weight:700;
-  line-height:1.22;
+  line-height:1.18;
   letter-spacing:-.015em;
-  color:var(--ivory-100);
+  color:var(--ink-light);
 }
-.hero-lead{
-  margin:0 0 34px;
-  font-size:clamp(17px,2.1vw,20px);
+.tagline{
+  margin:20px auto 0;
+  font-size:clamp(17px,2.4vw,22px);
   font-weight:400;
-  line-height:1.8;
-  color:rgba(248,246,241,.88);
-  max-width:56ch;
+  color:rgba(255,255,255,.82);
+  max-width:34ch;
 }
 .hero-actions{
+  position:relative;
+  z-index:1;
   display:flex;
-  flex-wrap:wrap;
   gap:14px;
+  flex-wrap:wrap;
+  justify-content:center;
+  width:100%;
+  margin-top:44px;
 }
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  padding:13px 26px;
-  border-radius:var(--radius-sm);
+  min-width:180px;
+  padding:12px 28px;
+  border-radius:2px;
   font:inherit;
-  font-size:15px;
+  font-size:13.5px;
   font-weight:600;
-  transition:background-color .22s var(--ease),border-color .22s var(--ease),transform .22s var(--ease);
+  letter-spacing:.03em;
+  text-align:center;
+  transition:background-color .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease);
 }
-.btn-primary{
-  background:var(--bronze-500);
-  color:var(--ivory-100);
-  border:1px solid var(--bronze-500);
+.btn-ghost{
+  color:var(--ink-light);
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.72);
 }
-.btn-primary:hover{
-  background:var(--bronze-600);
-  border-color:var(--bronze-600);
+.btn-ghost:hover{
+  background:var(--ink-light);
+  color:var(--black);
+  border-color:var(--ink-light);
 }
-.btn-outline{
+.btn-solid{
+  color:var(--black);
+  background:var(--ink-light);
+  border:1px solid var(--ink-light);
+}
+.btn-solid:hover{
   background:transparent;
-  color:var(--ivory-100);
-  border:1px solid rgba(248,246,241,.32);
-}
-.btn-outline:hover{
-  background:var(--navy-800);
-  border-color:var(--bronze-400);
+  color:var(--ink-light);
 }
 
-/* Architectural Pillar Panel in Hero */
-.hero-panel{
-  background:var(--navy-800);
-  border:1px solid var(--border-dark);
-  border-top:3px solid var(--bronze-400);
-  border-radius:var(--radius-md);
-  padding:28px;
-}
-.panel-label{
-  margin:0 0 18px;
-  font-size:13px;
-  font-weight:600;
-  color:var(--bronze-400);
-  letter-spacing:.02em;
-}
-.panel-list{
-  list-style:none;
-  margin:0;
-  padding:0;
+/* Idea Statement Band */
+.idea-band{
+  min-height:82svh;
   display:flex;
   flex-direction:column;
-  gap:16px;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:clamp(84px,12vh,136px) clamp(20px,5vw,48px);
+  background:var(--surface-light);
+  color:var(--ink-dark);
+  border-top:1px solid var(--line-light);
 }
-.panel-item{
-  padding-bottom:16px;
-  border-bottom:1px solid var(--border-dark);
-}
-.panel-item:last-child{
-  padding-bottom:0;
-  border-bottom:none;
-}
-.panel-item strong{
-  display:block;
-  font-size:16px;
+.big{
+  margin:0;
+  max-width:18ch;
+  font-size:clamp(28px,5.2vw,56px);
   font-weight:600;
-  color:var(--ivory-100);
-  margin-bottom:4px;
-}
-.panel-item span{
-  display:block;
-  font-size:14px;
-  line-height:1.65;
-  color:rgba(248,246,241,.78);
-}
-
-/* Shared Section Layout */
-.section{
-  padding:clamp(68px,8vw,104px) 0;
-  border-top:1px solid var(--border-light);
-}
-.section-ivory-alt{background:var(--ivory-200)}
-.section-navy{
-  background:var(--navy-900);
-  color:var(--ivory-100);
-  border-top:1px solid var(--border-dark);
-}
-.section-head{
-  max-width:68ch;
-  margin-bottom:clamp(36px,5vw,52px);
-}
-.section-eyebrow{
-  display:inline-block;
-  margin:0 0 10px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--bronze-600);
-}
-.section-navy .section-eyebrow{color:var(--bronze-400)}
-.section-title{
-  margin:0 0 16px;
-  font-size:clamp(26px,3.8vw,38px);
-  font-weight:700;
   line-height:1.3;
-  color:var(--navy-900);
+  letter-spacing:-.01em;
+  color:var(--ink-dark);
 }
-.section-navy .section-title{color:var(--ivory-100)}
-.section-desc{
-  margin:0;
-  font-size:17px;
+.small{
+  margin:26px auto 0;
+  max-width:44ch;
+  font-size:clamp(16px,2vw,20px);
+  font-weight:400;
   line-height:1.8;
-  color:var(--charcoal-700);
-}
-.section-navy .section-desc{color:rgba(248,246,241,.86)}
-
-/* Essence Two-Column Layout */
-.essence-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:24px;
-}
-@media (min-width:820px){
-  .essence-grid{
-    grid-template-columns:repeat(2,1fr);
-    gap:28px;
-  }
-}
-.essence-card{
-  background:#fff;
-  border:1px solid var(--border-light);
-  border-radius:var(--radius-md);
-  padding:30px;
-}
-.essence-card h3{
-  margin:0 0 10px;
-  font-size:20px;
-  font-weight:700;
-  color:var(--navy-900);
-}
-.essence-card p{
-  margin:0;
-  font-size:16px;
-  color:var(--charcoal-700);
+  color:var(--muted-dark);
 }
 
-/* Three Core Elements Grid */
-.pillars-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:24px;
-}
-@media (min-width:860px){
-  .pillars-grid{
-    grid-template-columns:repeat(3,1fr);
-    gap:26px;
-  }
-}
-.pillar-card{
-  background:#fff;
-  border:1px solid var(--border-light);
-  border-top:3px solid var(--bronze-500);
-  border-radius:var(--radius-md);
-  padding:30px 28px;
+/* Showcase Bands for Items in #projects */
+.proj{
+  min-height:64svh;
   display:flex;
   flex-direction:column;
-  transition:transform .24s var(--ease),box-shadow .24s var(--ease);
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:clamp(72px,10vh,120px) clamp(24px,5vw,56px);
+  position:relative;
+  overflow:hidden;
+  border-top:1px solid var(--line-light);
 }
-.pillar-card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 14px 30px rgba(10,22,40,.06);
+.proj:nth-of-type(odd){
+  background:var(--surface-mist);
+  color:var(--ink-dark);
 }
-.pillar-num{
+.proj:nth-of-type(even){
+  background:var(--obsidian);
+  color:var(--ink-light);
+  border-top-color:var(--line-dark);
+}
+.proj .c{
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.08em;
+  padding:5px 14px;
+  border:1px solid currentColor;
+  border-radius:2px;
+  opacity:.72;
+}
+.proj h3{
+  margin:20px 0 12px;
+  font-size:clamp(28px,5vw,50px);
+  font-weight:600;
+  line-height:1.25;
+  max-width:22ch;
+}
+.proj p{
+  margin:0;
+  font-size:clamp(16px,2.1vw,20px);
+  font-weight:400;
+  max-width:42ch;
+  opacity:.78;
+}
+
+/* Join Band */
+.join{
+  min-height:84svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:clamp(92px,13vh,148px) clamp(20px,5vw,48px);
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 100%,rgba(255,255,255,.09),transparent 70%),
+    var(--black);
+  color:var(--ink-light);
+  border-top:1px solid var(--line-dark);
+}
+.join .big{color:var(--ink-light)}
+.join .small{color:var(--muted-light)}
+.soon{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:34px;
-  height:34px;
-  margin-bottom:18px;
-  font-size:14px;
-  font-weight:700;
-  color:var(--navy-900);
-  background:var(--ivory-200);
-  border:1px solid var(--border-light);
-  border-radius:var(--radius-sm);
-}
-.pillar-card h3{
-  margin:0 0 12px;
-  font-size:21px;
-  font-weight:700;
-  color:var(--navy-900);
-}
-.pillar-card p{
-  margin:0;
-  font-size:16px;
-  color:var(--charcoal-700);
-}
-
-/* How Ideas Become Projects (Steps) */
-.steps-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:20px;
-}
-@media (min-width:860px){
-  .steps-grid{
-    grid-template-columns:repeat(3,1fr);
-    gap:24px;
-  }
-}
-.step-item{
-  background:var(--navy-800);
-  border:1px solid var(--border-dark);
-  border-radius:var(--radius-md);
-  padding:28px;
-}
-.step-tag{
-  display:inline-block;
-  margin-bottom:12px;
-  font-size:13px;
+  margin-top:34px;
+  min-width:210px;
+  padding:12px 30px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:2px;
+  font-size:13.5px;
   font-weight:600;
-  color:var(--bronze-400);
-}
-.step-item h3{
-  margin:0 0 10px;
-  font-size:20px;
-  font-weight:700;
-  color:var(--ivory-100);
-}
-.step-item p{
-  margin:0;
-  font-size:15.5px;
-  color:rgba(248,246,241,.84);
-}
-
-/* Cross-Border Arab Scope + Illustrative Example */
-.scope-layout{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:32px;
-  align-items:start;
-}
-@media (min-width:920px){
-  .scope-layout{
-    grid-template-columns:1.1fr .9fr;
-    gap:44px;
-  }
-}
-.scope-points{
-  list-style:none;
-  margin:24px 0 0;
-  padding:0;
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-.scope-points li{
-  padding-inline-start:18px;
-  border-inline-start:2px solid var(--bronze-500);
-  font-size:16px;
-  color:var(--charcoal-700);
-}
-.scope-points strong{
-  color:var(--navy-900);
-  font-weight:700;
-}
-.example-card{
-  background:#fff;
-  border:1px solid var(--border-light);
-  border-top:3px solid var(--navy-900);
-  border-radius:var(--radius-md);
-  padding:30px;
-}
-.example-badge{
-  display:inline-block;
-  margin:0 0 14px;
-  padding:4px 12px;
-  font-size:13px;
-  font-weight:600;
-  color:var(--bronze-600);
-  background:var(--bronze-tint);
-  border-radius:var(--radius-sm);
-}
-.example-card h3{
-  margin:0 0 12px;
-  font-size:21px;
-  font-weight:700;
-  color:var(--navy-900);
-}
-.example-card p{
-  margin:0 0 16px;
-  font-size:16px;
-  color:var(--charcoal-700);
-}
-.example-note{
-  margin:0;
-  padding-top:14px;
-  border-top:1px solid var(--border-light);
-  font-size:14px;
-  color:var(--charcoal-500);
-}
-
-/* Current Stage Notice */
-.stage-box{
-  background:#fff;
-  border:1px solid var(--border-light);
-  border-inline-start:4px solid var(--bronze-500);
-  border-radius:var(--radius-md);
-  padding:32px;
-  max-width:78ch;
-}
-.stage-box h2{
-  margin:0 0 12px;
-  font-size:clamp(22px,3.2vw,28px);
-  font-weight:700;
-  color:var(--navy-900);
-}
-.stage-box p{
-  margin:0;
-  font-size:16.5px;
-  color:var(--charcoal-700);
+  letter-spacing:.03em;
+  color:var(--ink-light);
+  background:rgba(255,255,255,.04);
 }
 
 /* Footer */
-.site-footer{
-  background:var(--charcoal-900);
-  color:rgba(248,246,241,.82);
-  border-top:2px solid var(--bronze-500);
-  padding:36px 0;
-  font-size:14.5px;
-}
-.footer-inner{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-@media (min-width:720px){
-  .footer-inner{
-    flex-direction:row;
-    align-items:center;
-    justify-content:space-between;
-  }
-}
-.footer-brand{
-  font-size:19px;
-  font-weight:700;
-  color:var(--ivory-100);
-}
-.footer-copy{
-  margin:0;
-  color:rgba(248,246,241,.76);
+footer{
+  background:var(--black);
+  color:var(--muted-light);
+  border-top:1px solid var(--line-dark);
+  text-align:center;
+  font-size:13px;
+  padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px));
 }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">الانتقال إلى المحتوى الرئيسي</a>
+<nav class="top-nav" data-nav aria-label="التنقل الرئيسي"><span class="brand">أوّل</span><span class="nav-group"><a class="hide" href="#idea">الفكرة</a><a class="hide" href="#projects">المشاريع</a><a href="#join">انضم</a></span></nav>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="wordmark" href="#top" aria-label="مِيثاق">مِيثاق</a>
-
-    <button
-      type="button"
-      class="nav-toggle"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      data-nav-toggle
-    >
-      القائمة
-    </button>
-
-    <nav id="primary-nav" class="primary-nav" aria-label="التنقل الرئيسي" data-nav-menu>
-      <ul class="nav-list">
-        <li><a href="#what-is-mithaq">ما هو مِيثاق</a></li>
-        <li><a href="#pillars">العناصر الأساسية</a></li>
-        <li><a href="#how-it-works">كيف تُبنى المشاريع</a></li>
-        <li><a href="#arab-scope">النطاق العربي</a></li>
-        <li><a href="#current-stage">المرحلة الحالية</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="hero">
+<div class="hero-inner"><h1>لماذا ليس عندنا أولًا؟</h1><p class="tagline">أوّل. منصة المشاريع العربية.</p></div>
+<div class="hero-actions"><a class="btn btn-solid" href="#join">ابدأ مشروعك</a><a class="btn btn-ghost" href="#idea">اكتشف الفكرة</a></div>
 </header>
 
-<main id="main-content">
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <p class="hero-kicker">كيان عربي مستقل طويل الأمد</p>
-        <h1 id="hero-title">مِيثاق</h1>
-        <p class="hero-lead">
-          بيئة مؤسسية تجمع أصحاب الأفكار، وأصحاب الخبرات والمهارات، والداعمين عبر العالم العربي؛ لتحويل الأفكار النافعة إلى مشاريع حقيقية ومؤسسات مستدامة تبني للمستقبل.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#what-is-mithaq">تعرّف على مِيثاق</a>
-          <a class="btn btn-outline" href="#pillars">كيف نعمل معًا</a>
-        </div>
-      </div>
+<section class="idea-band" id="idea">
+<p class="big">كل مشروع كبير بدأ بفكرة واحدة. نمنحها مكانًا وفريقًا وداعمين.</p>
+<p class="small">اعرض فكرتك، يشارك المبرمجون والمصممون بمهارتهم، ومن لا يملك المعرفة يدعمك حتى تصل. والتقدم معلن أمام الجميع.</p>
+</section>
 
-      <aside class="hero-panel" aria-label="أركان العمل في مِيثاق">
-        <p class="panel-label">منظومة التكامل في مِيثاق</p>
-        <ul class="panel-list">
-          <li class="panel-item">
-            <strong>١. أصحاب الأفكار</strong>
-            <span>يطرحون أفكارًا لمشاريع مفيدة وقابلة للتطوير والتنفيذ الواقعي.</span>
-          </li>
-          <li class="panel-item">
-            <strong>٢. أصحاب الخبرات والمهارات</strong>
-            <span>يساهمون في البناء والتطوير والتنفيذ كلٌّ وفق تخصصه وخبرته.</span>
-          </li>
-          <li class="panel-item">
-            <strong>٣. الداعمون</strong>
-            <span>يساندون المشاريع التي يؤمنون بفائدتها دون اشتراط امتلاك خبرة تقنية.</span>
-          </li>
-        </ul>
-      </aside>
-    </div>
-  </section>
+<section id="projects">
+<div class="proj"><span class="c">تصميم</span><h3>خط عربي حديث</h3><p>مفتوح المصدر، يخدم الشاشات والتقنية.</p></div>
+<div class="proj"><span class="c">تجارة</span><h3>تسوق لكل الدول العربية</h3><p>تطبيق واحد يربط البائع والمشتري عبر الحدود.</p></div>
+<div class="proj"><span class="c">ذكاء اصطناعي</span><h3>بيانات عربية مفتوحة</h3><p>لنماذج تفهم لغتنا ولهجاتنا.</p></div>
+<div class="proj"><span class="c">أدوات</span><h3>العربية في كل برنامج</h3><p>دعم أفضل في المحررات والتطبيقات.</p></div>
+</section>
 
-  <section class="section" id="what-is-mithaq" aria-labelledby="what-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-eyebrow">التعريف والجوهر</span>
-        <h2 class="section-title" id="what-title">ما هو مِيثاق؟</h2>
-        <p class="section-desc">
-          مِيثاق كيان مستقل طويل الأمد، يقوم على فكرة واضحة: المشاريع الكبرى ذات الأثر الحقيقي لا تُبنى بجهد فردي معزول، بل بتلاقي الفكرة النافعة مع الخبرة القادرة على التنفيذ والدعم الذي يمنحها الاستمرارية.
-        </p>
-      </div>
-
-      <div class="essence-grid">
-        <article class="essence-card">
-          <h3>أكثر من مجرد واجهة لعرض الأفكار</h3>
-          <p>
-            لا يقتصر مِيثاق على جمع المقترحات أو عرضها؛ بل يهدف إلى تهيئة بيئة عمل مشتركة تنتقل بالفكرة من التصور الأولي إلى البناء والتطوير الفعلي، ويمكن أن تنشأ من خلالها مشاريع ومؤسسات متعددة مستقبلًا.
-          </p>
-        </article>
-        <article class="essence-card">
-          <h3>بناء طويل الأمد ذو أثر ممتد</h3>
-          <p>
-            يركّز مِيثاق على المشاريع المفيدة للمستقبل التي تعالج احتياجات حقيقية، وتُبنى بصبر ومنهجية مؤسسية تتجاوز المبادرات المؤقتة أو الحلول السريعة غير المستدامة.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-ivory-alt" id="pillars" aria-labelledby="pillars-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-eyebrow">الأدوار والتكامل</span>
-        <h2 class="section-title" id="pillars-title">العناصر الثلاثة التي يقوم عليها مِيثاق</h2>
-        <p class="section-desc">
-          يتيح مِيثاق لكل فرد دورًا واضحًا يتناسب مع ما يملكه من فكرة أو تخصص أو قدرة على المساندة، ضمن إطار واحد متكامل.
-        </p>
-      </div>
-
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <span class="pillar-num" aria-hidden="true">١</span>
-          <h3>أصحاب الأفكار</h3>
-          <p>
-            من يملكون رؤية لمشروع نافع وقابل للتطوير، ويحتاجون إلى بيئة جادة تجمع حول الفكرة الكفاءات المناسبة والموارد اللازمة لتحويلها إلى واقع ملموس.
-          </p>
-        </article>
-
-        <article class="pillar-card">
-          <span class="pillar-num" aria-hidden="true">٢</span>
-          <h3>أصحاب الخبرات والمهارات</h3>
-          <p>
-            المختصون في التقنية، التصميم، الإدارة، التشغيل، وسائر المجالات؛ يشاركون بمهاراتهم وخبراتهم العملية في بناء المشاريع وتطويرها وتنفيذها وفق تخصصاتهم.
-          </p>
-        </article>
-
-        <article class="pillar-card">
-          <span class="pillar-num" aria-hidden="true">٣</span>
-          <h3>الداعمون</h3>
-          <p>
-            كل من يؤمن بقيمة مشروع وفائدته ويرغب في الإسهام في إنجاحه، إذ يستطيع دعم المشاريع ومساندتها حتى وإن لم يكن يمتلك خبرة أو مهارة تقنية.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-navy" id="how-it-works" aria-labelledby="how-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-eyebrow">مسار البناء</span>
-        <h2 class="section-title" id="how-title">كيف تتحول الأفكار إلى مشاريع؟</h2>
-        <p class="section-desc">
-          يجمع مِيثاق الأطراف الثلاثة في مسار مترابط يربط بين وضوح الفكرة، وجدية التنفيذ، وتوفر الدعم اللازم للاستمرار.
-        </p>
-      </div>
-
-      <div class="steps-grid">
-        <article class="step-item">
-          <span class="step-tag">المرحلة الأولى</span>
-          <h3>طرح الفكرة وتحديد قيمتها</h3>
-          <p>
-            تُصاغ الفكرة بوضوح بوصفها مشروعًا ذا فائدة حقيقية وقابلية للتطوير، مع تحديد الاحتياجات الأساسية اللازمة لبنائها.
-          </p>
-        </article>
-
-        <article class="step-item">
-          <span class="step-tag">المرحلة الثانية</span>
-          <h3>التقاء الكفاءات والمهارات</h3>
-          <p>
-            ينضم أصحاب الخبرات والتخصصات ذات الصلة للعمل على الجوانب التقنية والتنظيمية والتنفيذية، وتحويل التصور إلى بناء فعلي.
-          </p>
-        </article>
-
-        <article class="step-item">
-          <span class="step-tag">المرحلة الثالثة</span>
-          <h3>المساندة والاستدامة</h3>
-          <p>
-            يُسهم الداعمون في تعزيز قدرة المشروع على النمو والاستمرار، ليتطور تدريجيًا نحو مشروع قائم ومؤسسة مستقرة تخدم المستقبل.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="arab-scope" aria-labelledby="scope-title">
-    <div class="container scope-layout">
-      <div>
-        <span class="section-eyebrow">الأفق الجغرافي</span>
-        <h2 class="section-title" id="scope-title">لماذا يتجاوز مِيثاق حدود الدولة الواحدة؟</h2>
-        <p class="section-desc">
-          مِيثاق ليس محصورًا بدولة عربية واحدة؛ لأن الكفاءات والخبرات والاحتياجات موزعة عبر العالم العربي، والعمل المشترك العابر للحدود يفتح أفقًا أوسع لبناء مشاريع كبرى يصعب تحقيقها في نطاق ضيق.
-        </p>
-        <ul class="scope-points">
-          <li>
-            <strong>تجميع الكفاءات العربية:</strong> يمكن لأشخاص من دول عربية مختلفة المشاركة في بناء المشروع نفسه وتبادل الخبرات والمهارات.
-          </li>
-          <li>
-            <strong>اتساع الأثر والجدوى:</strong> التصميم الموجه للعالم العربي يمنح المشاريع نطاقًا أرحب وقدرة أكبر على النمو والاستدامة.
-          </li>
-        </ul>
-      </div>
-
-      <aside class="example-card" aria-labelledby="example-title">
-        <span class="example-badge">مثال توضيحي لطبيعة الطموح</span>
-        <h3 id="example-title">سوق إلكتروني عربي واسع</h3>
-        <p>
-          تصوّر بناء سوق إلكتروني عربي شامل يربط البائعين بالمشترين على غرار المنصات العالمية الكبرى مثل أمازون، لكنه مصمم لاحتياجات العالم العربي، ويتيح التعاون والتكامل بين مختلف الدول العربية.
-        </p>
-        <p class="example-note">
-          ملاحظة: هذا مثال يوضّح نوعية المشاريع التي يسعى مِيثاق إلى تمكين بنائها مستقبلًا، وليس مشروعًا قائمًا حاليًا.
-        </p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section section-ivory-alt" id="current-stage" aria-labelledby="stage-title">
-    <div class="container">
-      <div class="stage-box">
-        <span class="section-eyebrow">الشفافية والوضوح</span>
-        <h2 id="stage-title">المرحلة الحالية لمِيثاق</h2>
-        <p>
-          يمرّ مِيثاق حاليًا بمرحلة التأسيس والتعريف بالرؤية العامة. لا تتوفر في هذه الصفحة عضويات مفتوحة أو مشاريع منشورة أو بوابات استقبال بعد، وسيُعلن عن أي خطوات أو مسارات تشغيلية فور اعتمادها رسميًا.
-        </p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <span class="footer-brand">مِيثاق</span>
-    <p class="footer-copy">كيان عربي مستقل لبناء مشاريع المستقبل · المرحلة التأسيسية</p>
-  </div>
-</footer>
+<section class="join" id="join">
+<p class="big">كن من الأوائل.</p>
+<p class="small">نستقبل قريبًا أول المشاريع والداعمين.</p>
+<span class="soon">التسجيل يفتح قريبًا</span>
+</section>
+<footer>أوّل · منصة المشاريع العربية</footer>
 
 <script>
 (function(){
   "use strict";
-  var btn=document.querySelector("[data-nav-toggle]");
-  var menu=document.querySelector("[data-nav-menu]");
-  if(!btn||!menu)return;
-  function setOpen(open){
-    btn.setAttribute("aria-expanded",String(open));
-    menu.classList.toggle("is-open",open);
+  var nav=document.querySelector("[data-nav]");
+  if(!nav)return;
+  function syncNav(){
+    nav.classList.toggle("scrolled",window.scrollY>24);
   }
-  btn.addEventListener("click",function(){
-    setOpen(btn.getAttribute("aria-expanded")!=="true");
-  });
-  menu.addEventListener("click",function(e){
-    if(e.target&&e.target.tagName==="A")setOpen(false);
-  });
-  document.addEventListener("keydown",function(e){
-    if(e.key==="Escape")setOpen(false);
-  });
+  window.addEventListener("scroll",syncNav,{passive:true});
+  syncNav();
 })();
 </script>
 </body>
