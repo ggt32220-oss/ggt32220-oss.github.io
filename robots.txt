@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://ggt32220-oss.github.io/sitemap.xml
